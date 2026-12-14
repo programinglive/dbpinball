@@ -691,7 +691,7 @@ dependencies require.
 | `@radix-ui/react-visually-hidden` | 1.2.16 | MIT | MIT |
 | `@radix-ui/utils` | 0.0.5 | MIT | MIT |
 | `@standard-schema/utils` | 0.3.0 | MIT | MIT |
-| `@tauri-apps/api` | 2.13.0 | Apache-2.0 OR MIT | Apache-2.0 |
+| `@tauri-apps/api` | 2.12.5 | Apache-2.0 OR MIT | Apache-2.0 |
 | `@tauri-apps/plugin-opener` | 2.7.3 | MIT OR Apache-2.0 | MIT |
 | `class-variance-authority` | 0.7.1 | Apache-2.0 | Apache-2.0 |
 | `clsx` | 2.1.1 | MIT | MIT |
@@ -768,7 +768,7 @@ file ships with its source and is retained unmodified.
 | `@radix-ui/react-visually-hidden` | 1.2.16 | Copyright (c) 2022 WorkOS |
 | `@radix-ui/utils` | 0.0.5 | Copyright (c) 2022 WorkOS |
 | `@standard-schema/utils` | 0.3.0 | Copyright (c) 2024 Fabian Hiller |
-| `@tauri-apps/api` | 2.13.0 | Copyright (c) 2017 - Present Tauri Apps Contributors |
+| `@tauri-apps/api` | 2.12.5 | Copyright (c) 2017 - Present Tauri Apps Contributors |
 | `class-variance-authority` | 0.7.1 | Copyright 2022 Joe Bell |
 | `clsx` | 2.1.1 | Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com) |
 | `cookie` | 1.1.1 | Copyright (c) 2012-2014 Roman Shtylman <shtylman@gmail.com><br>Copyright (c) 2015 Douglas Christopher Wilson <doug@somethingdoug.com> |
