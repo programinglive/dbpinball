@@ -123,11 +123,25 @@
     ]
   },
   "optionalDependencies": {
+    "@tailwindcss/oxide-darwin-arm64": "^4.3.5",
+    "@tailwindcss/oxide-linux-arm64-gnu": "^4.3.5",
+    "@tailwindcss/oxide-linux-x64-gnu": "^4.3.5",
+    "@tailwindcss/oxide-win32-x64-msvc": "^4.3.5",
     "@typescript/typescript-darwin-arm64": "^7.0.2",
     "@typescript/typescript-darwin-x64": "^7.0.2",
     "@typescript/typescript-linux-arm64": "^7.0.2",
     "@typescript/typescript-linux-x64": "^7.0.2",
     "@typescript/typescript-windows-x64-gnu": "7.0.2",
-    "@typescript/typescript-windows-x64-msvc": "7.0.2"
+    "@typescript/typescript-windows-x64-msvc": "7.0.2",
+    "esbuild-darwin-arm64": "^0.15.18",
+    "esbuild-linux-arm64": "^0.15.18",
+    "esbuild-linux-x64": "*",
+    "esbuild-win32-x64": "*",
+    "lightningcss-darwin-arm64": "^1.33.0",
+    "lightningcss-darwin-x64": "^1.33.0",
+    "lightningcss-linux-arm64-gnu": "^1.33.0",
+    "lightningcss-linux-arm64-musl": "^1.33.0",
+    "lightningcss-linux-x64-gnu": "^1.33.0",
+    "lightningcss-linux-x64-musl": "^1.33.0"
   }
 }
