@@ -652,10 +652,10 @@ dependencies require.
 
 | Package | Version | SPDX expression | Licenses supplied |
 | --- | --- | --- | --- |
-| `@floating-ui/core` | 1.7.3 | MIT | MIT |
-| `@floating-ui/dom` | 1.7.4 | MIT | MIT |
-| `@floating-ui/react-dom` | 2.1.6 | MIT | MIT |
-| `@floating-ui/utils` | 0.2.10 | MIT | MIT |
+| `@floating-ui/core` | 1.8.0 | MIT | MIT |
+| `@floating-ui/dom` | 1.8.0 | MIT | MIT |
+| `@floating-ui/react-dom` | 2.1.9 | MIT | MIT |
+| `@floating-ui/utils` | 0.2.12 | MIT | MIT |
 | `@hookform/resolvers` | 7.0.13 | MIT | MIT |
 | `@radix-ui/react-arrow` | 1.1.20 | MIT | MIT |
 | `@radix-ui/react-checkbox` | 1.4.4 | MIT | MIT |
@@ -703,7 +703,7 @@ dependencies require.
 | `react-dom` | 19.3.1 | MIT | MIT |
 | `react-hook-form` | 7.93.0 | MIT | MIT |
 | `react-remove-scroll` | 2.7.2 | MIT | MIT |
-| `react-remove-scroll-bar` | 2.3.8 | MIT | MIT |
+| `react-remove-scroll-bar` | 2.3.9 | MIT | MIT |
 | `react-router` | 7.18.7 | MIT | MIT |
 | `react-router-dom` | 7.18.7 | MIT | MIT |
 | `react-style-singleton` | 2.2.3 | MIT | MIT |
@@ -711,7 +711,7 @@ dependencies require.
 | `set-cookie-parser` | 2.7.3 | MIT | MIT |
 | `tailwind-merge` | 3.7.3 | MIT | MIT |
 | `tailwindcss-animate` | 1.0.7 | MIT | MIT |
-| `tslib` | 2.8.1 | 0BSD | 0BSD |
+| `tslib` | 2.9.1 | 0BSD | 0BSD |
 | `use-callback-ref` | 1.3.3 | MIT | MIT |
 | `use-sidecar` | 1.1.3 | MIT | MIT |
 | `zod` | 4.6.7 | MIT | MIT |
@@ -729,10 +729,10 @@ file ships with its source and is retained unmodified.
 
 | Package | Version | Copyright notice |
 | --- | --- | --- |
-| `@floating-ui/core` | 1.7.3 | Copyright (c) 2021-present Floating UI contributors |
-| `@floating-ui/dom` | 1.7.4 | Copyright (c) 2021-present Floating UI contributors |
-| `@floating-ui/react-dom` | 2.1.6 | Copyright (c) 2021-present Floating UI contributors |
-| `@floating-ui/utils` | 0.2.10 | Copyright (c) 2021-present Floating UI contributors |
+| `@floating-ui/core` | 1.8.0 | Copyright (c) 2021-present Floating UI contributors |
+| `@floating-ui/dom` | 1.8.0 | Copyright (c) 2021-present Floating UI contributors |
+| `@floating-ui/react-dom` | 2.1.9 | Copyright (c) 2021-present Floating UI contributors |
+| `@floating-ui/utils` | 0.2.12 | Copyright (c) 2021-present Floating UI contributors |
 | `@hookform/resolvers` | 7.0.13 | Copyright (c) 2019-present Beier(Bill) Luo |
 | `@radix-ui/react-arrow` | 1.1.20 | Copyright (c) 2022 WorkOS |
 | `@radix-ui/react-checkbox` | 1.4.4 | Copyright (c) 2022 WorkOS |
@@ -779,6 +779,7 @@ file ships with its source and is retained unmodified.
 | `react-dom` | 19.3.1 | Copyright (c) Meta Platforms, Inc. and affiliates. |
 | `react-hook-form` | 7.93.0 | Copyright (c) 2019-present Beier(Bill) Luo |
 | `react-remove-scroll` | 2.7.2 | Copyright (c) 2017 Anton Korzunov |
+| `react-remove-scroll-bar` | 2.3.9 | Copyright (c) 2025 Anton Korzunov <thekashey@gmail.com> |
 | `react-router` | 7.18.7 | Copyright (c) React Training LLC 2015-2019<br>Copyright (c) Remix Software Inc. 2020-2021<br>Copyright (c) Shopify Inc. 2022-2023 |
 | `react-router-dom` | 7.18.7 | Copyright (c) React Training LLC 2015-2019<br>Copyright (c) Remix Software Inc. 2020-2021<br>Copyright (c) Shopify Inc. 2022-2023 |
 | `react-style-singleton` | 2.2.3 | Copyright (c) 2017 Anton Korzunov |
@@ -786,7 +787,7 @@ file ships with its source and is retained unmodified.
 | `set-cookie-parser` | 2.7.3 | Copyright (c) 2015 Nathan Friedly <nathan@nfriedly.com> (http://nfriedly.com/) |
 | `tailwind-merge` | 3.7.3 | Copyright (c) 2021 Dany Castillo |
 | `tailwindcss-animate` | 1.0.7 | Copyright (c) 2020 Jamie Kyle |
-| `tslib` | 2.8.1 | Copyright (c) Microsoft Corporation. |
+| `tslib` | 2.9.1 | Copyright (c) Microsoft Corporation. |
 | `use-callback-ref` | 1.3.3 | Copyright (c) 2017 Anton Korzunov |
 | `use-sidecar` | 1.1.3 | Copyright (c) 2017 Anton Korzunov |
 | `zod` | 4.6.7 | Copyright (c) 2025 Colin McDonnell |
