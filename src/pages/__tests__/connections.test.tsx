@@ -382,7 +382,7 @@ describe("ConnectionsPage", () => {
 
   it("submits sshTunnel configuration when Use SSH tunnel is enabled", async () => {
     const invokeMock = mockStore([]);
-    const ref = { current: null as { openNewConnection: (engine?: "mysql" | "postgres") => void } | null };
+    const ref = { current: null as { openNewConnection: (engine?: "mysql" | "postgres" | "sqlite") => void } | null };
 
     render(<ConnectionsPage ref={ref} />);
     await screen.findByText("No connections yet.");

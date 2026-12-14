@@ -14,7 +14,7 @@ Thanks for taking the time to contribute. This guide covers setup, the rules tha
 
 - Node.js 20.19+ or 22.12+
 - Rust 1.77.2+
-- A PostgreSQL, MariaDB or MySQL server for manual testing
+- A PostgreSQL, MariaDB or MySQL server for manual testing; SQLite profiles need no server (the bundled libsqlite3 engine serves them)
 - Tauri platform prerequisites: <https://tauri.app/start/prerequisites/>
 
 ### Install and run
@@ -25,6 +25,17 @@ npm run tauri dev
 ```
 
 `npm run dev` starts the frontend alone in a browser. Tauri commands will not be available there.
+
+### Full desktop build
+
+```bash
+npm run tauri:build
+```
+
+`npm run tauri:build` compiles the Rust backend with the installed Rust toolchain
+(1.77.2+) and bundles the desktop application for the current platform. It needs
+the same Tauri platform prerequisites listed above; the first build downloads
+and compiles the full dependency tree, so allow several minutes.
 
 ## Repository structure
 
@@ -38,7 +49,7 @@ src-tauri/                Rust backend
   src/lib.rs              Tauri command surface
   src/models.rs           shared data models
   src/secrets.rs          OS keyring access
-  src/runners/            MySQL and PostgreSQL implementations
+  src/runners/            MySQL, PostgreSQL, and SQLite implementations
 docs/                     architecture, audit, and release notes
 scripts/                  pre-commit test verification
 ```

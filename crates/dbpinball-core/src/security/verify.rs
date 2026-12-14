@@ -20,6 +20,7 @@ pub async fn verify_destination(
     match effective.engine {
         DbEngine::Mysql => verify_mysql(connection, &effective, credentials).await,
         DbEngine::Postgres => verify_postgres(connection, &effective, credentials).await,
+        DbEngine::Sqlite => verify_sqlite(connection, &effective, credentials).await,
     }
 }
 
@@ -102,6 +103,70 @@ async fn verify_postgres(
         identity_key: server.identity_key(DbEngine::Postgres, &host, port),
         host,
         port,
+        server,
+        observed_at_ms: now_ms(),
+    })
+}
+
+/// Verify a SQLite destination: the file itself is the identity. The version
+/// comes from `sqlite_version()`, the database name from the database list,
+/// and read-only from the `query_only` pragma. There is no server user and no
+/// cluster identifier, so those stay `None` instead of being guessed.
+async fn verify_sqlite(
+    connection: &DbConnection,
+    effective: &DbConnection,
+    credentials: &dyn CredentialProvider,
+) -> Result<DestinationIdentity, CoreError> {
+    let database = if connection.database.trim().is_empty() {
+        ""
+    } else {
+        connection.database.as_str()
+    };
+    if database.is_empty() {
+        return Err(CoreError::new(
+            ErrorCode::Usage,
+            "a database path is required to verify a SQLite destination",
+        ));
+    }
+
+    let pool = inspect::connect_sqlite(effective, database, credentials).await?;
+
+    let identity_error = |error: sqlx::Error| {
+        CoreError::redacted(
+            ErrorCode::Connection,
+            format!("destination identity query failed: {error}"),
+        )
+    };
+    let version: String = sqlx::query_scalar("SELECT sqlite_version()")
+        .fetch_one(&pool)
+        .await
+        .map_err(identity_error)?;
+    let database_name: String = sqlx::query_scalar("SELECT name FROM pragma_database_list WHERE ordinal = 0")
+        .fetch_one(&pool)
+        .await
+        .map_err(identity_error)?;
+    let read_only: i64 = sqlx::query_scalar("PRAGMA query_only")
+        .fetch_one(&pool)
+        .await
+        .map_err(identity_error)?;
+
+    let server = ServerIdentity {
+        engine: Some("sqlite".into()),
+        version: Some(version),
+        server_uuid: None,
+        database: Some(database_name),
+        database_id: Some(database.to_string()),
+        current_user: None,
+        read_only: Some(read_only != 0),
+        can_write: None,
+    };
+
+    let host = connection.host.clone();
+    Ok(DestinationIdentity {
+        engine: DbEngine::Sqlite,
+        identity_key: server.identity_key(DbEngine::Sqlite, &host, connection.port),
+        host,
+        port: connection.port,
         server,
         observed_at_ms: now_ms(),
     })

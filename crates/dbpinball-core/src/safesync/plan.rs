@@ -57,6 +57,7 @@ impl PlanIdentity {
                     .engine
                     .clone()
                     .unwrap_or_else(|| "mariadb".to_string()),
+                DbEngine::Sqlite => "sqlite".to_string(),
             },
         }
     }

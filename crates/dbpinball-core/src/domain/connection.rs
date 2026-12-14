@@ -48,6 +48,7 @@ pub struct DbConnection {
 pub enum DbEngine {
     Mysql,
     Postgres,
+    Sqlite,
 }
 
 /// A user-provided hint about where a connection points.

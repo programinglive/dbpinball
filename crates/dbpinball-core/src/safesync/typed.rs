@@ -127,6 +127,22 @@ pub fn parse_typed_value_for_engine(
             let _ = parsed.mariadb_cast()?;
             Ok(parsed)
         }
+        DbEngine::Sqlite => {
+            // SQLite reports declared types from `PRAGMA table_info`; the
+            // numeric families parse like MariaDB, everything else cannot take
+            // a range filter.
+            let parsed = match type_name {
+                "integer" | "int" => parse_int(value, i64::MIN, i64::MAX, "integer")?,
+                "real" | "float" | "double" => parse_numeric(value)?,
+                "numeric" => parse_numeric(value)?,
+                other => {
+                    return Err(invalid_filter(format!(
+                        "range filters are not supported on SQLite column type '{other}'"
+                    )))
+                }
+            };
+            Ok(parsed)
+        }
     }
 }
 

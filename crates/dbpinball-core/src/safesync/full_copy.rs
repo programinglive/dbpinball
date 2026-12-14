@@ -158,6 +158,9 @@ where
             )
             .await?
         }
+        DbEngine::Sqlite => {
+            unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
+        }
     };
 
     let rows_copied = tables.iter().map(|t| t.rows_copied).sum();

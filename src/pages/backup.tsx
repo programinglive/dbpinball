@@ -12,7 +12,7 @@ import { Download } from "lucide-react";
 interface DbConnection {
   id: string;
   name: string;
-  engine: "mysql" | "postgres";
+  engine: "mysql" | "postgres" | "sqlite";
   host: string;
   port: number;
   database: string;

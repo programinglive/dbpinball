@@ -185,6 +185,11 @@ impl BoundSession {
                     _tunnel: tunnel,
                 })
             }
+            DbEngine::Sqlite => Err(CoreError::with_detail(
+                ErrorCode::Usage,
+                "Safe Sync requires MySQL or PostgreSQL; SQLite profiles are served by the query runner",
+                "sqlite_unsupported",
+            )),
         }
     }
 

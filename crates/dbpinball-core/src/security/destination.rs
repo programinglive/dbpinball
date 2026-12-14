@@ -123,6 +123,7 @@ fn engine_label(engine: DbEngine) -> &'static str {
     match engine {
         DbEngine::Mysql => "mysql",
         DbEngine::Postgres => "postgres",
+        DbEngine::Sqlite => "sqlite",
     }
 }
 

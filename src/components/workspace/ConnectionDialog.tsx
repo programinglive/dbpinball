@@ -88,7 +88,7 @@ export default function ConnectionDialog(props: ConnectionDialogProps) {
                 <Label htmlFor="engine">Database Engine</Label>
                 <Select
                   value={formData.engine}
-                  onValueChange={(v) => handleFieldChange({ engine: v as "mysql" | "postgres", port: v === "postgres" ? 5432 : 3306 })}
+                  onValueChange={(v) => handleFieldChange({ engine: v as "mysql" | "postgres" | "sqlite", port: v === "postgres" ? 5432 : v === "mysql" ? 3306 : formData.port })}
                 >
                   <SelectTrigger className="connection-select">
                     <SelectValue />
@@ -96,6 +96,7 @@ export default function ConnectionDialog(props: ConnectionDialogProps) {
                   <SelectContent>
                     <SelectItem value="mysql">MySQL</SelectItem>
                     <SelectItem value="postgres">PostgreSQL</SelectItem>
+                    <SelectItem value="sqlite">SQLite</SelectItem>
                   </SelectContent>
                 </Select>
               </div>

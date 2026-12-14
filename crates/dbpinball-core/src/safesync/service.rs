@@ -468,6 +468,7 @@ fn root_tables_for(
     let default_schema = match source.engine {
         DbEngine::Postgres => "public",
         DbEngine::Mysql => source.database.as_str(),
+        DbEngine::Sqlite => "main",
     };
     spec.selection
         .roots
