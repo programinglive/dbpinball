@@ -84,3 +84,6 @@ website/.vitepress/.temp/
 
 # Release artifacts produced by scripts/package-windows.ps1
 artifacts/
+
+# Generated code-graph database (local state)
+.zettly-code/

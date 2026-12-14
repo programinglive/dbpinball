@@ -2,6 +2,7 @@ use crate::domain::connection::{DbConnection, DbEngine};
 use crate::domain::error::{CoreError, ErrorCode};
 use crate::ports::credentials::CredentialProvider;
 use crate::services::ssh_tunnel::prepare_connection;
+use std::str::FromStr;
 
 /// Verify that a connection can be opened.
 pub async fn test_connection(
@@ -12,6 +13,7 @@ pub async fn test_connection(
     match effective.engine {
         DbEngine::Mysql => test_mysql(&effective, credentials).await,
         DbEngine::Postgres => test_postgres(&effective, credentials).await,
+        DbEngine::Sqlite => test_sqlite(&effective, credentials).await,
     }
 }
 
@@ -24,6 +26,7 @@ pub async fn list_databases(
     match effective.engine {
         DbEngine::Mysql => list_databases_mysql(&effective, credentials).await,
         DbEngine::Postgres => list_databases_postgres(&effective, credentials).await,
+        DbEngine::Sqlite => list_databases_sqlite(&effective, credentials).await,
     }
 }
 
@@ -37,6 +40,7 @@ pub async fn list_tables(
     match effective.engine {
         DbEngine::Mysql => list_tables_mysql(&effective, database, credentials).await,
         DbEngine::Postgres => list_tables_postgres(&effective, database, credentials).await,
+        DbEngine::Sqlite => list_tables_sqlite(&effective, database, credentials).await,
     }
 }
 
@@ -175,6 +179,45 @@ async fn list_tables_postgres(
     .map_err(connection_error)
 }
 
+async fn test_sqlite(
+    connection: &DbConnection,
+    credentials: &dyn CredentialProvider,
+) -> Result<(), CoreError> {
+    let pool = connect_sqlite(connection, &connection.database, credentials).await?;
+    sqlx::query("SELECT 1")
+        .execute(&pool)
+        .await
+        .map_err(connection_error)?;
+    Ok(())
+}
+
+async fn list_databases_sqlite(
+    connection: &DbConnection,
+    _credentials: &dyn CredentialProvider,
+) -> Result<Vec<String>, CoreError> {
+    // A SQLite file is a one-database universe: the resolved file path is the
+    // database. Reporting it keeps the picker honest about what the runner
+    // will open.
+    let target = resolve_database(connection, "")?;
+    Ok(vec![target])
+}
+
+async fn list_tables_sqlite(
+    connection: &DbConnection,
+    database: &str,
+    credentials: &dyn CredentialProvider,
+) -> Result<Vec<String>, CoreError> {
+    let target = resolve_database(connection, database)?;
+    let pool = connect_sqlite(connection, &target, credentials).await?;
+
+    sqlx::query_scalar::<_, String>(
+        "SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+    )
+    .fetch_all(&pool)
+    .await
+    .map_err(connection_error)
+}
+
 pub async fn connect_mysql(
     connection: &DbConnection,
     database: &str,
@@ -203,6 +246,28 @@ pub async fn connect_postgres(
     );
 
     sqlx::PgPool::connect(&url).await.map_err(connection_error)
+}
+
+pub async fn connect_sqlite(
+    _connection: &DbConnection,
+    database: &str,
+    _credentials: &dyn CredentialProvider,
+) -> Result<sqlx::SqlitePool, CoreError> {
+    // SQLite has no server and no mandatory password; the keyring entry is
+    // optional and ignored by the engine. The file is created on first use so
+    // a brand-new profile path passes test_connection.
+    let options = sqlx::sqlite::SqliteConnectOptions::from_str(database)
+        .map_err(|error| {
+            CoreError::redacted(
+                ErrorCode::Connection,
+                format!("invalid sqlite database path: {error}"),
+            )
+        })?
+        .create_if_missing(true);
+
+    sqlx::SqlitePool::connect_with(options)
+        .await
+        .map_err(connection_error)
 }
 
 #[cfg(test)]
@@ -240,5 +305,64 @@ mod tests {
     fn missing_database_is_a_usage_error() {
         let error = resolve_database(&connection(""), "").unwrap_err();
         assert_eq!(error.code, ErrorCode::Usage);
+    }
+
+    struct EmptyCredentials;
+
+    impl CredentialProvider for EmptyCredentials {
+        fn get(&self, _connection_id: &str) -> Result<crate::ports::credentials::Secret, CoreError> {
+            Ok(crate::ports::credentials::Secret::new(""))
+        }
+        fn set(&self, _connection_id: &str, _secret: &crate::ports::credentials::Secret) -> Result<(), CoreError> {
+            Ok(())
+        }
+        fn delete(&self, _connection_id: &str) -> Result<(), CoreError> {
+            Ok(())
+        }
+    }
+
+    fn sqlite_connection(database: &str) -> DbConnection {
+        DbConnection {
+            id: "sqlite-test".into(),
+            name: "sqlite-test".into(),
+            engine: DbEngine::Sqlite,
+            host: String::new(),
+            port: 0,
+            database: database.into(),
+            username: String::new(),
+            use_ssl: false,
+            target: crate::domain::connection::TargetClass::Unknown,
+            ssh_tunnel: None,
+        }
+    }
+
+    #[test]
+    fn sqlite_engine_serializes_as_lowercase_sqlite() {
+        let json = serde_json::to_string(&DbEngine::Sqlite).unwrap();
+        assert_eq!(json, "\"sqlite\"");
+        let parsed: DbEngine = serde_json::from_str(&json).unwrap();
+        assert_eq!(parsed, DbEngine::Sqlite);
+    }
+
+    #[tokio::test]
+    async fn sqlite_connect_lists_databases_and_tables_from_a_temp_file() {
+        let dir = tempfile::tempdir().unwrap();
+        let file = dir.path().join("app.db");
+        let conn = sqlite_connection(&file.to_string_lossy());
+        let credentials = EmptyCredentials;
+
+        let pool = connect_sqlite(&conn, &conn.database, &credentials).await.unwrap();
+        sqlx::query("CREATE TABLE demo_items (id INTEGER PRIMARY KEY, label TEXT NOT NULL)")
+            .execute(&pool)
+            .await
+            .unwrap();
+
+        let tables = list_tables_sqlite(&conn, "", &credentials).await.unwrap();
+        assert_eq!(tables, vec!["demo_items".to_string()]);
+
+        let databases = list_databases_sqlite(&conn, &credentials).await.unwrap();
+        assert_eq!(databases, vec![conn.database.clone()]);
+
+        test_sqlite(&conn, &credentials).await.unwrap();
     }
 }

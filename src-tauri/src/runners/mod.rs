@@ -1,5 +1,6 @@
 pub mod mysql;
 pub mod postgres;
+pub mod sqlite;
 
 use crate::models::*;
 use anyhow::Result;
@@ -60,6 +61,7 @@ pub async fn run_query(
     match run_conn.engine {
         DbEngine::Mysql => mysql::run_query(run_conn, database, sql, limit, read_only).await,
         DbEngine::Postgres => postgres::run_query(run_conn, database, sql, limit, read_only).await,
+        DbEngine::Sqlite => sqlite::run_query(run_conn, database, sql, limit, read_only).await,
     }
 }
 
@@ -94,6 +96,7 @@ pub async fn start_backup(
     match run_conn.engine {
         DbEngine::Mysql => mysql::backup(window, run_conn, opts).await,
         DbEngine::Postgres => postgres::backup(window, run_conn, opts).await,
+        DbEngine::Sqlite => sqlite::backup(run_conn, opts).await,
     }
 }
 
@@ -120,6 +123,7 @@ pub async fn start_restore(
     match run_conn.engine {
         DbEngine::Mysql => mysql::restore(window, run_conn, file, opts).await,
         DbEngine::Postgres => postgres::restore(window, run_conn, file, opts).await,
+        DbEngine::Sqlite => sqlite::restore(run_conn, file, opts).await,
     }
 }
 
@@ -150,6 +154,7 @@ pub async fn start_copy(
         match run_src.engine {
             DbEngine::Mysql => mysql::copy_same_engine(window, run_src, run_dst, opts).await,
             DbEngine::Postgres => postgres::copy_same_engine(window, run_src, run_dst, opts).await,
+            DbEngine::Sqlite => sqlite::copy_same_engine(run_src, run_dst, opts).await,
         }
     } else {
         anyhow::bail!("Cross-engine copy is not implemented yet")

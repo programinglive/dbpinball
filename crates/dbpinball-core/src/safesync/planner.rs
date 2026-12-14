@@ -122,6 +122,7 @@ pub async fn build(
     let default_schema = match engine {
         DbEngine::Postgres => "public".to_string(),
         DbEngine::Mysql => session.identity().database_name.clone(),
+        DbEngine::Sqlite => "main".to_string(),
     };
 
     let root_names = spec
@@ -140,6 +141,9 @@ pub async fn build(
         DbEngine::Mysql => {
             discover_mariadb_parents_conn(session.mysql_connection()?, &root_names, effective_depth)
                 .await?
+        }
+        DbEngine::Sqlite => {
+            unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
         }
     };
 
@@ -780,6 +784,9 @@ async fn fetch_by_key(
             DbEngine::Mysql => {
                 clauses.push(format!("CAST({q_col} AS CHAR CHARACTER SET utf8mb4) = ?"));
             }
+            DbEngine::Sqlite => {
+                unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
+            }
         }
         binds.push(tuple[index].clone().unwrap_or_default());
     }
@@ -804,6 +811,9 @@ async fn fetch(
             match engine {
                 DbEngine::Postgres => format!("{q}::text"),
                 DbEngine::Mysql => format!("CAST({q} AS CHAR CHARACTER SET utf8mb4)"),
+                DbEngine::Sqlite => {
+                    unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
+                }
             }
         })
         .collect::<Vec<_>>()
@@ -875,6 +885,9 @@ async fn fetch(
                 output.push(values);
             }
             Ok(output)
+        }
+        DbEngine::Sqlite => {
+            unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
         }
     }
 }
@@ -1197,6 +1210,9 @@ fn build_filter_for_engine(
                     DbEngine::Mysql => {
                         clauses.push(format!("CAST({column} AS CHAR CHARACTER SET utf8mb4) = ?"));
                     }
+                    DbEngine::Sqlite => {
+                        unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
+                    }
                 }
             }
             FilterOp::In => {
@@ -1209,6 +1225,9 @@ fn build_filter_for_engine(
                     match engine {
                         DbEngine::Postgres => placeholders.push(format!("${}", binds.len())),
                         DbEngine::Mysql => placeholders.push("?".to_string()),
+                        DbEngine::Sqlite => {
+                            unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
+                        }
                     }
                 }
                 match engine {
@@ -1220,6 +1239,9 @@ fn build_filter_for_engine(
                             "CAST({column} AS CHAR CHARACTER SET utf8mb4) IN ({})",
                             placeholders.join(", ")
                         ));
+                    }
+                    DbEngine::Sqlite => {
+                        unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
                     }
                 }
             }
@@ -1247,6 +1269,9 @@ fn build_filter_for_engine(
                         let mdb_cast = typed.mariadb_cast()?;
                         binds.push(typed.mariadb_bind());
                         clauses.push(format!("{column} {op_sql} CAST(? AS {mdb_cast})"));
+                    }
+                    DbEngine::Sqlite => {
+                        unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
                     }
                 }
             }
@@ -1339,6 +1364,9 @@ pub async fn extract_table(
             )
             .await?
         }
+        DbEngine::Sqlite => {
+            unreachable!("Safe Sync sessions never carry SQLite; BoundSession::open rejects SQLite at the boundary")
+        }
     };
     if !graph.edges.is_empty() {
         return Err(CoreError::with_detail(
@@ -1382,6 +1410,7 @@ pub fn quote_ident_for(engine: DbEngine, identifier: &str) -> String {
     match engine {
         DbEngine::Postgres => format!("\"{}\"", identifier.replace('"', "\"\"")),
         DbEngine::Mysql => format!("`{}`", identifier.replace('`', "``")),
+        DbEngine::Sqlite => format!("\"{}\"", identifier.replace('"', "\"\"")),
     }
 }
 

@@ -14,7 +14,7 @@ import type { SshTunnelConfig, TargetClass } from "@/pages/connections.types";
 export interface SafeSyncConnection {
   id: string;
   name: string;
-  engine: "mysql" | "postgres";
+  engine: "mysql" | "postgres" | "sqlite";
   host: string;
   port: number;
   database: string;
@@ -84,7 +84,7 @@ interface RunReport {
 }
 
 interface FullCopyReport {
-  engine: "mysql" | "postgres";
+  engine: "mysql" | "postgres" | "sqlite";
   sourceDatabase: string;
   destinationDatabase: string;
   tablesCopied: number;

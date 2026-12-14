@@ -15,7 +15,7 @@ import { createInitialWorkspaceState, formatError } from "./connections.types";
 const LEGACY_STORAGE_KEY = "dbpinball_connections";
 
 export type ConnectionsPageHandle = {
-  openNewConnection: (engine?: "mysql" | "postgres") => void;
+  openNewConnection: (engine?: "mysql" | "postgres" | "sqlite") => void;
 };
 
 type ConnectionsPageProps = {
@@ -224,10 +224,10 @@ const ConnectionsPage = forwardRef(function ConnectionsPage(
     setEditingId(null);
   };
 
-  const openNewConnection = (engine: "mysql" | "postgres" = "mysql") => {
+  const openNewConnection = (engine: "mysql" | "postgres" | "sqlite" = "mysql") => {
     setSelectedId(null);
     setEditingId(null);
-    setFormData({ engine, port: engine === "postgres" ? 5432 : 3306, useSsl: false });
+    setFormData({ engine, port: engine === "postgres" ? 5432 : engine === "mysql" ? 3306 : 0, useSsl: false });
     setPassword("");
     setOpen(true);
   };
@@ -242,7 +242,8 @@ const ConnectionsPage = forwardRef(function ConnectionsPage(
   };
 
   const handleSubmitConnection = async () => {
-    if (!formData.name || !formData.host || !formData.username) {
+    const needsServer = formData.engine !== "sqlite";
+    if (!formData.name || (needsServer && (!formData.host || !formData.username))) {
       alert("Please fill in: Connection Name, Host, and Username");
       return;
     }
@@ -261,11 +262,11 @@ const ConnectionsPage = forwardRef(function ConnectionsPage(
     const baseConnection: DbConnection = {
       id: editingId ?? "",
       name: formData.name,
-      engine: (formData.engine as "mysql" | "postgres") ?? "mysql",
-      host: formData.host,
+      engine: (formData.engine as "mysql" | "postgres" | "sqlite") ?? "mysql",
+      host: formData.host ?? "",
       port: formData.port || 3306,
       database: formData.database || "",
-      username: formData.username,
+      username: formData.username ?? "",
       useSsl: formData.useSsl || false,
       target: formData.target,
       sshTunnel: formData.sshTunnel?.enabled

@@ -6,7 +6,7 @@
 [![Latest release](https://img.shields.io/github/v/release/programinglive/dbpinball?label=release)](https://github.com/programinglive/dbpinball/releases/latest)
 [![CI](https://github.com/programinglive/dbpinball/actions/workflows/ci.yml/badge.svg)](https://github.com/programinglive/dbpinball/actions/workflows/ci.yml)
 
-DBPinball is an open-source tool for PostgreSQL and MariaDB. It inspects
+DBPinball is an open-source tool for PostgreSQL, MariaDB, and SQLite. It inspects
 databases, verifies that a destination is safe to write to, and copies a
 bounded, masked subset of production data into a local development database
 through a signed, reviewable plan. It ships as a desktop application and as a
@@ -38,10 +38,13 @@ standalone `dbpinball` command-line interface over the same Rust core.
 | PostgreSQL | 11+ | Yes | Yes |
 | MariaDB | 10.11 | Yes | Yes, on InnoDB base tables |
 | MySQL (non-MariaDB) | 5.7+, 8.0+ | Yes | **Refused** |
+| SQLite | bundled libsqlite3 | Yes | **Refused** |
 
 Safe Sync requires MariaDB specifically: a server that identifies itself as
 MySQL is refused rather than treated as compatible. MariaDB 10.11 is the version
 the integration suite runs against; older MariaDB releases are not tested.
+SQLite is served by the query runner, inspection, and backup/restore paths;
+Safe Sync refuses SQLite profiles with an explicit usage error.
 
 ## What it does
 

@@ -67,7 +67,13 @@ fn add(cli: &Cli, args: &AddArgs) -> Result<i32, CoreError> {
         ));
     }
 
-    let password = read_password()?;
+    let password = if matches!(args.engine, EngineArg::Sqlite) {
+        // SQLite has no server login; the keyring entry stays empty so the
+        // credential shape stays uniform.
+        String::new()
+    } else {
+        read_password()?
+    };
     let id = dbpinball_core::store::ConnectionStore::new_id();
 
     let ssh_tunnel = if args.ssh_tunnel {
@@ -112,17 +118,37 @@ fn add(cli: &Cli, args: &AddArgs) -> Result<i32, CoreError> {
         None
     };
 
+    let (host, port, username) = match args.engine {
+        EngineArg::Sqlite => (
+            args.host.clone().unwrap_or_default(),
+            args.port.unwrap_or(0),
+            args.username.clone().unwrap_or_default(),
+        ),
+        EngineArg::Mysql | EngineArg::Postgres => (
+            args.host.clone().ok_or_else(|| {
+                CoreError::new(ErrorCode::Usage, "--host is required for MySQL and PostgreSQL connections")
+            })?,
+            args.port.ok_or_else(|| {
+                CoreError::new(ErrorCode::Usage, "--port is required for MySQL and PostgreSQL connections")
+            })?,
+            args.username.clone().ok_or_else(|| {
+                CoreError::new(ErrorCode::Usage, "--username is required for MySQL and PostgreSQL connections")
+            })?,
+        ),
+    };
+
     let connection = DbConnection {
         id: id.clone(),
         name: args.name.clone(),
         engine: match args.engine {
             EngineArg::Mysql => DbEngine::Mysql,
             EngineArg::Postgres => DbEngine::Postgres,
+            EngineArg::Sqlite => DbEngine::Sqlite,
         },
-        host: args.host.clone(),
-        port: args.port,
+        host,
+        port,
         database: args.database.clone(),
-        username: args.username.clone(),
+        username,
         use_ssl: args.use_ssl,
         target: match args.target {
             TargetArg::Production => TargetClass::Production,
@@ -345,6 +371,7 @@ fn engine_label(engine: &DbEngine) -> &'static str {
     match engine {
         DbEngine::Mysql => "mysql",
         DbEngine::Postgres => "postgres",
+        DbEngine::Sqlite => "sqlite",
     }
 }
 

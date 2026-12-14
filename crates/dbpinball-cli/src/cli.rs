@@ -172,17 +172,21 @@ pub struct AddArgs {
     #[arg(long, value_enum)]
     pub engine: EngineArg,
 
+    /// Server host (required for MySQL and PostgreSQL; unused by SQLite).
     #[arg(long)]
-    pub host: String,
+    pub host: Option<String>,
 
+    /// Server port (required for MySQL and PostgreSQL; unused by SQLite).
     #[arg(long)]
-    pub port: u16,
+    pub port: Option<u16>,
 
+    /// Database name, or the SQLite file path.
     #[arg(long)]
     pub database: String,
 
+    /// Server user (required for MySQL and PostgreSQL; unused by SQLite).
     #[arg(long)]
-    pub username: String,
+    pub username: Option<String>,
 
     #[arg(long, value_enum, default_value_t = TargetArg::Unknown)]
     pub target: TargetArg,
@@ -219,6 +223,7 @@ pub struct AddArgs {
 pub enum EngineArg {
     Mysql,
     Postgres,
+    Sqlite,
 }
 
 #[derive(ValueEnum, Clone, Copy, Debug, PartialEq, Eq)]
@@ -321,6 +326,35 @@ mod tests {
                 assert_eq!(args.engine, EngineArg::Postgres);
                 assert_eq!(args.target, TargetArg::Local);
                 assert!(!args.use_ssl);
+            }
+            other => panic!("unexpected command: {other:?}"),
+        }
+    }
+
+    #[test]
+    fn parses_connections_add_sqlite_without_server_args() {
+        let cli = Cli::try_parse_from([
+            "dbpinball",
+            "connections",
+            "add",
+            "--name",
+            "local-sqlite",
+            "--engine",
+            "sqlite",
+            "--database",
+            "app.db",
+        ])
+        .unwrap();
+
+        match cli.command {
+            Command::Connections {
+                command: ConnectionsCommand::Add(args),
+            } => {
+                assert_eq!(args.engine, EngineArg::Sqlite);
+                assert_eq!(args.database, "app.db");
+                assert!(args.host.is_none());
+                assert!(args.port.is_none());
+                assert!(args.username.is_none());
             }
             other => panic!("unexpected command: {other:?}"),
         }
