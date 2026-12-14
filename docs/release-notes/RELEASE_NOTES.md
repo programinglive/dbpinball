@@ -2,6 +2,73 @@
 
 | Version | Date       | Highlights |
 |---------|------------|------------|
+| 0.1.9 | 2026-12-14 | **website:** add Changelog page and navigation link (#52) (ecdc0db) |
+
+
+## 0.1.9
+
+Released on **2026-12-14**.
+
+- **website:** add Changelog page and navigation link (#52) (ecdc0db)
+- **website:** document Full Copy, SSH tunnel flags, and in-app updater (#51) (85b5135)
+- **ci:** repair the baseline (tauri pin, license bundle, adapter deps, rust advisories) (84562e2)
+- **deps:** bump @commitlint/cli from 20.1.0 to 21.3.0 (a42e5ea)
+- **deps:** bump @commitlint/config-conventional from 20.0.0 to 21.2.4 (d5e02c9)
+- **deps:** bump @vitejs/plugin-react from 4.7.0 to 6.3.1 (2d80a58)
+- **deps:** bump cookie from 0.18.2 to 0.18.3 (2afd2e4)
+- **deps:** bump dirs from 5.0.1 to 7.0.0 (#54) (813e222)
+- **deps:** bump keyring from 2.3.3 to 4.2.0 (39f0441)
+- **deps:** bump the npm-minor group across 1 directory with 24 updates (e2e7a16)
+- **deps:** bump the rust-minor group across 1 directory with 8 updates (a40e0db)
+- **deps:** bump typescript from 5.8.3 to 7.0.2 (9954ef5)
+- **deps:** drop the removed baseUrl option for TypeScript 7 (b180d4c)
+- **deps:** lock the native platform packages for linux CI (ea5fce9)
+- **deps:** lock the TypeScript 7 native platform packages (4f6c464)
+- **deps:** merge main into the keyring 4 branch (9ad6610)
+- **deps:** merge main into the TypeScript 7 branch (599a4d9)
+- **deps:** migrate the keyring credential calls to the v4 API (4274e0b)
+- **deps:** pair plugin-react 6 with vite 8 and relax npm peer resolution (bcd72e9)
+- **deps:** tilde-pin the tauri npm packages to the rust crate minor (5f984ae)
+- pin the transitive commitlint filter dep for the npm ci sync check (6a8700f)
+- regenerate the license bundle for the keyring 4 branch (eeaf5a8)
+- regenerate the lockfile from scratch with npm 10 (ca82e09)
+- regenerate the lockfile without stale node_modules so platform optional deps survive (abfefd7)
+- resync the lockfile with npm 10 and refresh the license bundle (0f30904)
+- **engine:** add SQLite query runner with pooled connection reuse (#67) (bce8d37)
+- refine workspace topbar and collapse empty functions section (bfe8ceb)
+- simplify items workspace to pure table view (1f51c32)
+- connections page and polish workspace UI (86008b9)
+- add dual column resizing for result grid (a64e2c3)
+- compact centered connection dialog and bump sqlx 0.8 (413be20)
+- lock workspace layout and add ResultGrid tests (e13a75b)
+- **result-grid:** add helper horizontal scrollbar with tests and docs (2bd583d)
+- **workspace:** add ctrl+w tab close shortcut with tests and docs (8d94ea4)
+- **release-notes:** add explicit 0.1.3-0.1.5 sections (a800fce)
+- add database button to workspace topbar (137a72a)
+- add TablePlus-style tab bar to workspace panel (a3e3991)
+- refine items sidebar and database picker (b406490)
+- refine TablePlus toolbar styling (86d3555)
+- improve connections workspace responsive layout (467ab0c)
+- auto-fullscreen workspace overlay (e46c35f)
+- **tauri:** add postgres table list and query support (6f49d12)
+- connection picker styling and layout refinements (33357a6)
+- streamline workspace top bar UI (285b852)
+- cover connections context menu and failure flows (a584747)
+- relocate release notes under docs directory (618a05d)
+- simplify app layout to connections-only with toolbar dropdown (102d3a4)
+- add list_databases command for MySQL and PostgreSQL (974afd1)
+- implement workspace overlay with TablePlus-style layout (69259cf)
+- add context-menu UI component (cb20dd0)
+- update dependencies and minor component fixes (c8de68c)
+- initial dbpinball project setup with tauri, react, and database operations (27f5243)
+- update tailwind v4 css syntax, add build scripts, and fix dead code warning (9f1db6a)
+- add comprehensive commiter setup and usage guide (302e9d6)
+- add github setup and commiter integration summary (e334191)
+- add prd and release notes; fix tailwind and config warnings (269bf9a)
+- add quick commands reference guide (7efd8e4)
+- align release script imports with commiter package (95833f4)
+- convert release script to cjs for node esm support (d6d5c0a)
+- remove legacy release script (741d731)
 
 ## Unreleased
 

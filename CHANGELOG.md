@@ -2,6 +2,46 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.1.9](https://github.com/programinglive/dbpinball/compare/v0.1.8...v0.1.9) (2026-12-14)
+
+
+### 📝 Documentation
+
+* **website:** add Changelog page and navigation link ([#52](https://github.com/programinglive/dbpinball/issues/52)) ([ecdc0db](https://github.com/programinglive/dbpinball/commit/ecdc0db4b126cac90df68037feeac102a0590dec))
+* **website:** document Full Copy, SSH tunnel flags, and in-app updater ([#51](https://github.com/programinglive/dbpinball/issues/51)) ([85b5135](https://github.com/programinglive/dbpinball/commit/85b51353619bbb9717387c3679cb38332a576ba7))
+
+
+### 🧹 Chores
+
+* **ci:** repair the baseline (tauri pin, license bundle, adapter deps, rust advisories) ([84562e2](https://github.com/programinglive/dbpinball/commit/84562e2871fd684e42f05d8a031be8aa4efebf82))
+* **deps:** bump @commitlint/cli from 20.1.0 to 21.3.0 ([a42e5ea](https://github.com/programinglive/dbpinball/commit/a42e5ea24a1358549cca05cfe4859dbd29b498ea))
+* **deps:** bump @commitlint/config-conventional from 20.0.0 to 21.2.4 ([d5e02c9](https://github.com/programinglive/dbpinball/commit/d5e02c9160fd11474cd900680d6413185324ab33))
+* **deps:** bump @vitejs/plugin-react from 4.7.0 to 6.3.1 ([2d80a58](https://github.com/programinglive/dbpinball/commit/2d80a58bc8a853ce0319f819f273027ec1bd9ce3))
+* **deps:** bump cookie from 0.18.2 to 0.18.3 ([2afd2e4](https://github.com/programinglive/dbpinball/commit/2afd2e464ae43e7ce268e555a09e6e2679d90547))
+* **deps:** bump dirs from 5.0.1 to 7.0.0 ([#54](https://github.com/programinglive/dbpinball/issues/54)) ([813e222](https://github.com/programinglive/dbpinball/commit/813e222bc83b3f6913defbee3868a503089ad5a6))
+* **deps:** bump keyring from 2.3.3 to 4.2.0 ([39f0441](https://github.com/programinglive/dbpinball/commit/39f0441ac7590e596c880bd4e9f8366aeb74a440))
+* **deps:** bump the npm-minor group across 1 directory with 24 updates ([e2e7a16](https://github.com/programinglive/dbpinball/commit/e2e7a16648e5bfa0a5e8efeea182e5dd61fd7c1f))
+* **deps:** bump the rust-minor group across 1 directory with 8 updates ([a40e0db](https://github.com/programinglive/dbpinball/commit/a40e0db62c9b680c7d1d25a8d2ea6bc612721c09))
+* **deps:** bump typescript from 5.8.3 to 7.0.2 ([9954ef5](https://github.com/programinglive/dbpinball/commit/9954ef547d71d9c648f1082ef07181961dbee71b))
+* **deps:** drop the removed baseUrl option for TypeScript 7 ([b180d4c](https://github.com/programinglive/dbpinball/commit/b180d4cea6dcabacc4ed5b55b38d1f33b256fcab))
+* **deps:** lock the native platform packages for linux CI ([ea5fce9](https://github.com/programinglive/dbpinball/commit/ea5fce971282f85255e2fc1e925ba948d8c1f448))
+* **deps:** lock the TypeScript 7 native platform packages ([4f6c464](https://github.com/programinglive/dbpinball/commit/4f6c46437f739f18c299b7d9c036161d196083b5))
+* **deps:** merge main into the keyring 4 branch ([9ad6610](https://github.com/programinglive/dbpinball/commit/9ad661062f52e8377ad4eb93d09c0e380d1b775b))
+* **deps:** merge main into the TypeScript 7 branch ([599a4d9](https://github.com/programinglive/dbpinball/commit/599a4d977fb8498e964309ebf9deb333e3b79c2b))
+* **deps:** migrate the keyring credential calls to the v4 API ([4274e0b](https://github.com/programinglive/dbpinball/commit/4274e0ba7ac0bb73cc6ee7e138f46a8a83b8cc16))
+* **deps:** pair plugin-react 6 with vite 8 and relax npm peer resolution ([bcd72e9](https://github.com/programinglive/dbpinball/commit/bcd72e998781ada006ce086be5564f5a3950ee5a))
+* **deps:** tilde-pin the tauri npm packages to the rust crate minor ([5f984ae](https://github.com/programinglive/dbpinball/commit/5f984ae08c85331acb48e7fa53e32c1952bff80c))
+* pin the transitive commitlint filter dep for the npm ci sync check ([6a8700f](https://github.com/programinglive/dbpinball/commit/6a8700f98155dee86210d4f3eb3d168889a64ba1))
+* regenerate the license bundle for the keyring 4 branch ([eeaf5a8](https://github.com/programinglive/dbpinball/commit/eeaf5a8d4a6cefd51880b0606e47211aa3f8e638))
+* regenerate the lockfile from scratch with npm 10 ([ca82e09](https://github.com/programinglive/dbpinball/commit/ca82e0911ac4964c03446e2dd0378aa208ed9bc7))
+* regenerate the lockfile without stale node_modules so platform optional deps survive ([abfefd7](https://github.com/programinglive/dbpinball/commit/abfefd7e686c0aabd2e32211fb4c4f003e2cb4e0))
+* resync the lockfile with npm 10 and refresh the license bundle ([0f30904](https://github.com/programinglive/dbpinball/commit/0f30904ba9b9a9bd856d34978e1e806991ffa104))
+
+
+### ✨ Features
+
+* **engine:** add SQLite query runner with pooled connection reuse ([#67](https://github.com/programinglive/dbpinball/issues/67)) ([bce8d37](https://github.com/programinglive/dbpinball/commit/bce8d37da4a050ba8915e4c1e49116597be91c14))
+
 ### [0.1.6](https://github.com/programinglive/dbpinball/compare/v0.1.5...v0.1.6) (2025-11-14)
 
 
