@@ -8,7 +8,7 @@ released binary, together with the full canonical text of each license those
 dependencies require.
 
 - Rust crates: 603
-- npm packages (application): 63
+- npm packages (application): 79
 - npm packages (documentation site, not shipped): 0
 - Licenses in use: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, LLVM-exception, MIT, MPL-2.0, Unicode-3.0, Unlicense, Zlib
 
@@ -663,13 +663,29 @@ dependencies require.
 | `@radix-ui/react-visually-hidden` | 1.2.16 | MIT | MIT |
 | `@radix-ui/utils` | 0.0.5 | MIT | MIT |
 | `@standard-schema/utils` | 0.3.0 | MIT | MIT |
+| `@tailwindcss/oxide-darwin-arm64` | 4.3.5 | MIT | MIT |
+| `@tailwindcss/oxide-linux-arm64-gnu` | 4.3.5 | MIT | MIT |
+| `@tailwindcss/oxide-linux-x64-gnu` | 4.3.5 | MIT | MIT |
+| `@tailwindcss/oxide-win32-x64-msvc` | 4.3.5 | MIT | MIT |
 | `@tauri-apps/api` | 2.12.5 | Apache-2.0 OR MIT | Apache-2.0 |
 | `@tauri-apps/plugin-opener` | 2.7.3 | MIT OR Apache-2.0 | MIT |
+| `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
+| `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
+| `@typescript/typescript-linux-arm64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
+| `@typescript/typescript-linux-x64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
 | `class-variance-authority` | 0.7.1 | Apache-2.0 | Apache-2.0 |
 | `clsx` | 2.1.1 | MIT | MIT |
 | `cookie` | 1.1.1 | MIT | MIT |
 | `detect-node-es` | 1.1.0 | MIT | MIT |
+| `esbuild-darwin-arm64` | 0.15.18 | MIT | MIT |
+| `esbuild-linux-arm64` | 0.15.18 | MIT | MIT |
 | `get-nonce` | 1.0.1 | MIT | MIT |
+| `lightningcss-darwin-arm64` | 1.33.0 | MPL-2.0 | MPL-2.0 |
+| `lightningcss-darwin-x64` | 1.33.0 | MPL-2.0 | MPL-2.0 |
+| `lightningcss-linux-arm64-gnu` | 1.33.0 | MPL-2.0 | MPL-2.0 |
+| `lightningcss-linux-arm64-musl` | 1.33.0 | MPL-2.0 | MPL-2.0 |
+| `lightningcss-linux-x64-gnu` | 1.33.0 | MPL-2.0 | MPL-2.0 |
+| `lightningcss-linux-x64-musl` | 1.33.0 | MPL-2.0 | MPL-2.0 |
 | `lucide-react` | 1.90.0 | ISC | ISC |
 | `react` | 19.3.1 | MIT | MIT |
 | `react-dom` | 19.3.1 | MIT | MIT |
@@ -740,6 +756,7 @@ file ships with its source and is retained unmodified.
 | `@radix-ui/react-visually-hidden` | 1.2.16 | Copyright (c) 2022 WorkOS |
 | `@radix-ui/utils` | 0.0.5 | Copyright (c) 2022 WorkOS |
 | `@standard-schema/utils` | 0.3.0 | Copyright (c) 2024 Fabian Hiller |
+| `@tailwindcss/oxide-win32-x64-msvc` | 4.3.5 | Copyright (c) Tailwind Labs, Inc. |
 | `@tauri-apps/api` | 2.12.5 | Copyright (c) 2017 - Present Tauri Apps Contributors |
 | `class-variance-authority` | 0.7.1 | Copyright 2022 Joe Bell |
 | `clsx` | 2.1.1 | Copyright (c) Luke Edwards <luke.edwards05@gmail.com> (lukeed.com) |
