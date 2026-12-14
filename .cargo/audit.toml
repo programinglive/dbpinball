@@ -43,4 +43,44 @@ ignore = [
   # Reassess: 2027-05-12, or when sqlx 0.9 (rsa 0.10) is adopted, whichever
   # comes first.
   "RUSTSEC-2023-0071",
+
+  # RUSTSEC-2026-0370 — zvariant and zvariant_derive are unmaintained.
+  #
+  # Reachability: the zvariant family is reached through tauri's Linux
+  # D-Bus/IPC stack (tauri -> zbus -> zvariant*). DBPinball never calls these
+  # crates directly; tauri consumes them internally on the Linux desktop path.
+  # The advisory is a maintenance-status flag, not a vulnerability with an
+  # available fix in the current major.
+  #
+  # Reassess: 2027-06-14, or when tauri adopts a maintained zvariant fork.
+  "RUSTSEC-2026-0370",
+
+  # RUSTSEC-2026-0371 — zbus_names is unmaintained.
+  #
+  # Reachability: zbus_names is reached through the same tauri Linux D-Bus
+  # stack (tauri -> zbus -> zbus_names). DBPinball does not use it directly;
+  # the advisory is a maintenance-status flag without an in-major fix.
+  #
+  # Reassess: 2027-06-14, or when tauri adopts a maintained zbus stack.
+  "RUSTSEC-2026-0371",
+
+  # RUSTSEC-2026-0372 — zvariant_derive is unmaintained.
+  #
+  # Reachability: zvariant_derive is a proc-macro dependency of zvariant and
+  # is reached through tauri's Linux D-Bus stack only. DBPinball does not use
+  # it directly; the advisory is a maintenance-status flag.
+  #
+  # Reassess: 2027-06-14, or when tauri adopts a maintained zvariant fork.
+  "RUSTSEC-2026-0372",
+
+  # RUSTSEC-2024-0429 — unsoundness in Iterator/DoubleEndedIterator impls for
+  # glib::VariantStrIter.
+  #
+  # Reachability: glib is reached through the tauri/gtk Linux stack. The
+  # unsoundness is confined to the VariantStrIter iterator impls, which
+  # DBPinball does not use directly; the desktop shell consumes glib values
+  # through tauri's typed commands instead.
+  #
+  # Reassess: 2027-06-14, or when a glib release fixes the iterator impls.
+  "RUSTSEC-2024-0429",
 ]
