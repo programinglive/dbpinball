@@ -8,7 +8,7 @@ released binary, together with the full canonical text of each license those
 dependencies require.
 
 - Rust crates: 631
-- npm packages (application): 63
+- npm packages (application): 67
 - npm packages (documentation site, not shipped): 0
 - Licenses in use: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, LLVM-exception, MIT, MPL-2.0, Unicode-3.0, Unlicense, Zlib
 
@@ -693,6 +693,10 @@ dependencies require.
 | `@standard-schema/utils` | 0.3.0 | MIT | MIT |
 | `@tauri-apps/api` | 2.12.5 | Apache-2.0 OR MIT | Apache-2.0 |
 | `@tauri-apps/plugin-opener` | 2.7.3 | MIT OR Apache-2.0 | MIT |
+| `@typescript/typescript-darwin-arm64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
+| `@typescript/typescript-darwin-x64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
+| `@typescript/typescript-linux-arm64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
+| `@typescript/typescript-linux-x64` | 7.0.2 | Apache-2.0 | Apache-2.0 |
 | `class-variance-authority` | 0.7.1 | Apache-2.0 | Apache-2.0 |
 | `clsx` | 2.1.1 | MIT | MIT |
 | `cookie` | 1.1.1 | MIT | MIT |
