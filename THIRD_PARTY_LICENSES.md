@@ -7,7 +7,7 @@ third-party crate and npm package that ships in, or is compiled into, a
 released binary, together with the full canonical text of each license those
 dependencies require.
 
-- Rust crates: 631
+- Rust crates: 603
 - npm packages (application): 63
 - npm packages (documentation site, not shipped): 0
 - Licenses in use: 0BSD, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, ISC, LLVM-exception, MIT, MPL-2.0, Unicode-3.0, Unlicense, Zlib
@@ -17,7 +17,7 @@ dependencies require.
 | Package | Version | SPDX expression | Licenses supplied |
 | --- | --- | --- | --- |
 | `adler2` | 2.0.1 | 0BSD OR MIT OR Apache-2.0 | 0BSD |
-| `aes` | 0.8.4 | MIT OR Apache-2.0 | MIT |
+| `aes` | 0.9.4 | MIT OR Apache-2.0 | MIT |
 | `aho-corasick` | 1.1.5 | Unlicense OR MIT | Unlicense |
 | `alloc-no-stdlib` | 3.0.0 | BSD-3-Clause | BSD-3-Clause |
 | `alloc-stdlib` | 0.3.0 | BSD-3-Clause | BSD-3-Clause |
@@ -29,18 +29,14 @@ dependencies require.
 | `anstyle-query` | 1.1.5 | MIT OR Apache-2.0 | MIT |
 | `anstyle-wincon` | 3.0.11 | MIT OR Apache-2.0 | MIT |
 | `anyhow` | 1.0.105 | MIT OR Apache-2.0 | MIT |
+| `apple-native-keyring-store` | 1.0.3 | MIT OR Apache-2.0 | MIT |
 | `arrayvec` | 0.7.8 | MIT OR Apache-2.0 | MIT |
-| `async-broadcast` | 0.5.1 | MIT OR Apache-2.0 | MIT |
 | `async-broadcast` | 0.7.2 | MIT OR Apache-2.0 | MIT |
 | `async-channel` | 2.5.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `async-compression` | 0.4.54 | MIT OR Apache-2.0 | MIT |
 | `async-executor` | 1.14.1 | Apache-2.0 OR MIT | Apache-2.0 |
-| `async-fs` | 1.6.0 | Apache-2.0 OR MIT | Apache-2.0 |
-| `async-io` | 1.13.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `async-io` | 2.6.0 | Apache-2.0 OR MIT | Apache-2.0 |
-| `async-lock` | 2.8.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `async-lock` | 3.5.0 | Apache-2.0 OR MIT | Apache-2.0 |
-| `async-process` | 1.8.1 | Apache-2.0 OR MIT | Apache-2.0 |
 | `async-process` | 2.5.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `async-recursion` | 1.2.0 | MIT OR Apache-2.0 | MIT |
 | `async-signal` | 0.2.14 | Apache-2.0 OR MIT | Apache-2.0 |
@@ -62,7 +58,8 @@ dependencies require.
 | `bitflags` | 1.3.2 | MIT/Apache-2.0 | MIT |
 | `bitflags` | 2.13.2 | MIT OR Apache-2.0 | MIT |
 | `block-buffer` | 0.10.4 | MIT OR Apache-2.0 | MIT |
-| `block-padding` | 0.3.3 | MIT OR Apache-2.0 | MIT |
+| `block-buffer` | 0.12.1 | MIT OR Apache-2.0 | MIT |
+| `block-padding` | 0.4.2 | MIT OR Apache-2.0 | MIT |
 | `block2` | 0.6.2 | MIT | MIT |
 | `blocking` | 1.7.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `borsh` | 1.8.1 | MIT OR Apache-2.0 | MIT |
@@ -80,7 +77,7 @@ dependencies require.
 | `cargo_metadata` | 0.19.2 | MIT | MIT |
 | `cargo_toml` | 1.0.1 | Apache-2.0 OR MIT | Apache-2.0 |
 | `cargo-platform` | 0.1.9 | MIT OR Apache-2.0 | MIT |
-| `cbc` | 0.1.2 | MIT OR Apache-2.0 | MIT |
+| `cbc` | 0.2.1 | MIT OR Apache-2.0 | MIT |
 | `cc` | 1.11.1 | MIT OR Apache-2.0 | MIT |
 | `cesu8` | 1.1.0 | Apache-2.0/MIT | Apache-2.0 |
 | `cfb` | 0.14.0 | MIT | MIT |
@@ -88,24 +85,27 @@ dependencies require.
 | `cfg-expr` | 0.15.8 | MIT OR Apache-2.0 | MIT |
 | `cfg-if` | 1.0.5 | MIT OR Apache-2.0 | MIT |
 | `chrono` | 0.4.45 | MIT OR Apache-2.0 | MIT |
-| `cipher` | 0.4.4 | MIT OR Apache-2.0 | MIT |
+| `cipher` | 0.5.2 | MIT OR Apache-2.0 | MIT |
 | `clap` | 4.6.10 | MIT OR Apache-2.0 | MIT |
 | `clap_builder` | 4.6.10 | MIT OR Apache-2.0 | MIT |
 | `clap_derive` | 4.6.9 | MIT OR Apache-2.0 | MIT |
 | `clap_lex` | 1.1.1 | MIT OR Apache-2.0 | MIT |
+| `cmov` | 0.5.4 | Apache-2.0 OR MIT | Apache-2.0 |
 | `colorchoice` | 1.0.5 | MIT OR Apache-2.0 | MIT |
 | `combine` | 4.6.9 | MIT | MIT |
 | `compression-codecs` | 0.4.49 | MIT OR Apache-2.0 | MIT |
 | `compression-core` | 0.4.34 | MIT OR Apache-2.0 | MIT |
 | `concurrent-queue` | 2.5.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `const-oid` | 0.9.6 | Apache-2.0 OR MIT | Apache-2.0 |
+| `const-oid` | 0.10.3 | Apache-2.0 OR MIT | Apache-2.0 |
 | `cookie` | 0.18.3 | MIT OR Apache-2.0 | MIT |
-| `core-foundation` | 0.9.4 | MIT OR Apache-2.0 | MIT |
 | `core-foundation` | 0.10.1 | MIT OR Apache-2.0 | MIT |
 | `core-foundation-sys` | 0.8.7 | MIT OR Apache-2.0 | MIT |
 | `core-graphics` | 0.25.0 | MIT OR Apache-2.0 | MIT |
 | `core-graphics-types` | 0.2.0 | MIT OR Apache-2.0 | MIT |
+| `cpubits` | 0.1.1 | MIT OR Apache-2.0 | MIT |
 | `cpufeatures` | 0.2.17 | MIT OR Apache-2.0 | MIT |
+| `cpufeatures` | 0.3.1 | MIT OR Apache-2.0 | MIT |
 | `crc` | 3.4.0 | MIT OR Apache-2.0 | MIT |
 | `crc-catalog` | 2.5.0 | MIT OR Apache-2.0 | MIT |
 | `crc32fast` | 1.5.5 | MIT OR Apache-2.0 | MIT |
@@ -113,20 +113,22 @@ dependencies require.
 | `crossbeam-queue` | 0.3.14 | MIT OR Apache-2.0 | MIT |
 | `crossbeam-utils` | 0.8.23 | MIT OR Apache-2.0 | MIT |
 | `crypto-common` | 0.1.7 | MIT OR Apache-2.0 | MIT |
+| `crypto-common` | 0.2.2 | MIT OR Apache-2.0 | MIT |
 | `cssparser` | 0.37.0 | MPL-2.0 | MPL-2.0 |
 | `cssparser` | 0.38.0 | MPL-2.0 | MPL-2.0 |
 | `cssparser-macros` | 0.7.1 | MPL-2.0 | MPL-2.0 |
 | `ctor` | 1.0.13 | Apache-2.0 OR MIT | Apache-2.0 |
+| `ctutils` | 0.4.8 | Apache-2.0 OR MIT | Apache-2.0 |
 | `darling` | 0.24.1 | MIT | MIT |
 | `darling_core` | 0.24.1 | MIT | MIT |
 | `darling_macro` | 0.24.1 | MIT | MIT |
 | `dbus` | 0.9.12 | Apache-2.0/MIT | Apache-2.0 |
 | `der` | 0.7.10 | Apache-2.0 OR MIT | Apache-2.0 |
 | `deranged` | 0.5.9 | MIT OR Apache-2.0 | MIT |
-| `derivative` | 2.2.0 | MIT/Apache-2.0 | MIT |
 | `derive_more` | 2.1.1 | MIT | MIT |
 | `derive_more-impl` | 2.1.1 | MIT | MIT |
 | `digest` | 0.10.7 | MIT OR Apache-2.0 | MIT |
+| `digest` | 0.11.3 | MIT OR Apache-2.0 | MIT |
 | `dirs` | 7.0.0 | MIT OR Apache-2.0 | MIT |
 | `dirs-sys` | 0.5.0 | MIT OR Apache-2.0 | MIT |
 | `dispatch2` | 0.3.1 | Zlib OR Apache-2.0 OR MIT | Zlib |
@@ -151,11 +153,8 @@ dependencies require.
 | `erased-serde` | 0.4.11 | MIT OR Apache-2.0 | MIT |
 | `errno` | 0.3.15 | MIT OR Apache-2.0 | MIT |
 | `etcetera` | 0.8.0 | MIT OR Apache-2.0 | MIT |
-| `event-listener` | 2.5.3 | Apache-2.0 OR MIT | Apache-2.0 |
-| `event-listener` | 3.1.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `event-listener` | 5.4.2 | Apache-2.0 OR MIT | Apache-2.0 |
 | `event-listener-strategy` | 0.5.4 | Apache-2.0 OR MIT | Apache-2.0 |
-| `fastrand` | 1.9.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `fastrand` | 2.5.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `fdeflate` | 0.3.7 | MIT OR Apache-2.0 | MIT |
 | `field-offset` | 0.3.6 | MIT OR Apache-2.0 | MIT |
@@ -176,7 +175,6 @@ dependencies require.
 | `futures-executor` | 0.3.34 | MIT OR Apache-2.0 | MIT |
 | `futures-intrusive` | 0.5.0 | MIT OR Apache-2.0 | MIT |
 | `futures-io` | 0.3.34 | MIT OR Apache-2.0 | MIT |
-| `futures-lite` | 1.13.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `futures-lite` | 2.6.1 | Apache-2.0 OR MIT | Apache-2.0 |
 | `futures-macro` | 0.3.34 | MIT OR Apache-2.0 | MIT |
 | `futures-sink` | 0.3.34 | MIT OR Apache-2.0 | MIT |
@@ -209,11 +207,12 @@ dependencies require.
 | `hashlink` | 0.10.0 | MIT OR Apache-2.0 | MIT |
 | `heck` | 0.4.1 | MIT OR Apache-2.0 | MIT |
 | `heck` | 0.5.0 | MIT OR Apache-2.0 | MIT |
-| `hermit-abi` | 0.3.9 | MIT OR Apache-2.0 | MIT |
 | `hermit-abi` | 0.5.3 | MIT OR Apache-2.0 | MIT |
 | `hex` | 0.4.3 | MIT OR Apache-2.0 | MIT |
 | `hkdf` | 0.12.4 | MIT OR Apache-2.0 | MIT |
+| `hkdf` | 0.13.0 | MIT OR Apache-2.0 | MIT |
 | `hmac` | 0.12.1 | MIT OR Apache-2.0 | MIT |
+| `hmac` | 0.13.0 | MIT OR Apache-2.0 | MIT |
 | `home` | 0.5.12 | MIT OR Apache-2.0 | MIT |
 | `html5ever` | 0.39.0 | MIT OR Apache-2.0 | MIT |
 | `html5ever` | 0.40.1 | MIT OR Apache-2.0 | MIT |
@@ -221,6 +220,7 @@ dependencies require.
 | `http-body` | 1.1.0 | MIT | MIT |
 | `http-body-util` | 0.1.5 | MIT | MIT |
 | `httparse` | 1.10.1 | MIT OR Apache-2.0 | MIT |
+| `hybrid-array` | 0.4.15 | MIT OR Apache-2.0 | MIT |
 | `hyper` | 1.12.0 | MIT | MIT |
 | `hyper-util` | 0.1.21 | MIT | MIT |
 | `iana-time-zone` | 0.1.65 | MIT OR Apache-2.0 | MIT |
@@ -239,9 +239,7 @@ dependencies require.
 | `indexmap` | 1.9.3 | Apache-2.0 OR MIT | Apache-2.0 |
 | `indexmap` | 2.14.2 | Apache-2.0 OR MIT | Apache-2.0 |
 | `infer` | 0.22.0 | MIT | MIT |
-| `inout` | 0.1.4 | MIT OR Apache-2.0 | MIT |
-| `instant` | 0.1.13 | BSD-3-Clause | BSD-3-Clause |
-| `io-lifetimes` | 1.0.11 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
+| `inout` | 0.2.6 | MIT OR Apache-2.0 | MIT |
 | `ipnet` | 2.12.2 | MIT OR Apache-2.0 | MIT |
 | `is_terminal_polyfill` | 1.70.2 | MIT OR Apache-2.0 | MIT |
 | `is-docker` | 0.2.0 | MIT | MIT |
@@ -262,7 +260,8 @@ dependencies require.
 | `json-patch` | 4.2.0 | MIT/Apache-2.0 | MIT |
 | `jsonptr` | 0.7.1 | MIT OR Apache-2.0 | MIT |
 | `keyboard-types` | 0.8.3 | MIT OR Apache-2.0 | MIT |
-| `keyring` | 2.3.3 | MIT OR Apache-2.0 | MIT |
+| `keyring` | 4.2.0 | MIT OR Apache-2.0 | MIT |
+| `keyring-core` | 1.1.0 | MIT OR Apache-2.0 | MIT |
 | `lazy_static` | 1.5.1 | MIT OR Apache-2.0 | MIT |
 | `libappindicator` | 0.9.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `libappindicator-sys` | 0.9.0 | Apache-2.0 OR MIT | Apache-2.0 |
@@ -272,9 +271,6 @@ dependencies require.
 | `libm` | 0.2.16 | MIT | MIT |
 | `libredox` | 0.1.25 | MIT | MIT |
 | `libsqlite3-sys` | 0.30.1 | MIT | MIT |
-| `linux-keyutils` | 0.2.5 | Apache-2.0 OR MIT | Apache-2.0 |
-| `linux-raw-sys` | 0.3.8 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
-| `linux-raw-sys` | 0.4.15 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
 | `linux-raw-sys` | 0.12.1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
 | `litemap` | 0.8.3 | Unicode-3.0 | Unicode-3.0 |
 | `lock_api` | 0.4.14 | MIT OR Apache-2.0 | MIT |
@@ -283,7 +279,6 @@ dependencies require.
 | `markup5ever` | 0.40.0 | MIT OR Apache-2.0 | MIT |
 | `md-5` | 0.10.6 | MIT OR Apache-2.0 | MIT |
 | `memchr` | 2.8.3 | Unlicense OR MIT | Unlicense |
-| `memoffset` | 0.7.1 | MIT | MIT |
 | `memoffset` | 0.9.1 | MIT | MIT |
 | `mime` | 0.3.18 | MIT OR Apache-2.0 | MIT |
 | `miniz_oxide` | 0.8.9 | MIT OR Zlib OR Apache-2.0 | MIT |
@@ -295,7 +290,6 @@ dependencies require.
 | `ndk-context` | 0.1.1 | MIT OR Apache-2.0 | MIT |
 | `ndk-sys` | 0.6.0+11769913 | MIT OR Apache-2.0 | MIT |
 | `new_debug_unreachable` | 1.0.6 | MIT | MIT |
-| `nix` | 0.26.4 | MIT | MIT |
 | `num` | 0.4.3 | MIT OR Apache-2.0 | MIT |
 | `num_enum` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | BSD-3-Clause |
 | `num_enum_derive` | 0.7.6 | BSD-3-Clause OR MIT OR Apache-2.0 | BSD-3-Clause |
@@ -358,7 +352,6 @@ dependencies require.
 | `plain` | 0.2.3 | MIT/Apache-2.0 | MIT |
 | `plist` | 1.10.3 | MIT | MIT |
 | `png` | 0.18.1 | MIT OR Apache-2.0 | MIT |
-| `polling` | 2.8.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `polling` | 3.11.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `portable-atomic` | 1.15.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `portable-atomic-util` | 0.2.8 | Apache-2.0 OR MIT | Apache-2.0 |
@@ -398,8 +391,6 @@ dependencies require.
 | `rust_decimal` | 1.43.0 | MIT | MIT |
 | `rustc_version` | 0.4.1 | MIT OR Apache-2.0 | MIT |
 | `rustc-hash` | 2.1.3 | Apache-2.0 OR MIT | Apache-2.0 |
-| `rustix` | 0.37.28 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
-| `rustix` | 0.38.44 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
 | `rustix` | 1.1.6 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
 | `rustversion` | 1.0.23 | MIT OR Apache-2.0 | MIT |
 | `ryu` | 1.0.23 | Apache-2.0 OR BSL-1.0 | Apache-2.0 |
@@ -410,8 +401,7 @@ dependencies require.
 | `schemars` | 1.2.3 | MIT | MIT |
 | `schemars_derive` | 0.8.22 | MIT | MIT |
 | `scopeguard` | 1.2.0 | MIT OR Apache-2.0 | MIT |
-| `secret-service` | 3.1.0 | MIT OR Apache-2.0 | MIT |
-| `security-framework` | 2.11.1 | MIT OR Apache-2.0 | MIT |
+| `secret-service` | 5.2.0 | MIT OR Apache-2.0 | MIT |
 | `security-framework` | 3.7.0 | MIT OR Apache-2.0 | MIT |
 | `security-framework-sys` | 2.17.0 | MIT OR Apache-2.0 | MIT |
 | `selectors` | 0.38.0 | MPL-2.0 | MPL-2.0 |
@@ -436,6 +426,7 @@ dependencies require.
 | `servo_arc` | 0.5.0 | MIT OR Apache-2.0 | MIT |
 | `sha1` | 0.10.7 | MIT OR Apache-2.0 | MIT |
 | `sha2` | 0.10.9 | MIT OR Apache-2.0 | MIT |
+| `sha2` | 0.11.3 | MIT OR Apache-2.0 | MIT |
 | `shlex` | 2.0.1 | MIT OR Apache-2.0 | MIT |
 | `signal-hook-registry` | 1.4.8 | MIT OR Apache-2.0 | MIT |
 | `signature` | 2.2.0 | Apache-2.0 OR MIT | Apache-2.0 |
@@ -443,7 +434,6 @@ dependencies require.
 | `siphasher` | 1.0.4 | MIT OR Apache-2.0 | MIT |
 | `slab` | 0.4.12 | MIT | MIT |
 | `smallvec` | 1.16.5 | MIT OR Apache-2.0 | MIT |
-| `socket2` | 0.4.10 | MIT OR Apache-2.0 | MIT |
 | `socket2` | 0.6.5 | MIT OR Apache-2.0 | MIT |
 | `softbuffer` | 0.4.8 | MIT OR Apache-2.0 | MIT |
 | `soup3` | 0.5.0 | MIT | MIT |
@@ -458,7 +448,6 @@ dependencies require.
 | `sqlx-postgres` | 0.8.6 | MIT OR Apache-2.0 | MIT |
 | `sqlx-sqlite` | 0.8.6 | MIT OR Apache-2.0 | MIT |
 | `stable_deref_trait` | 1.2.1 | MIT OR Apache-2.0 | MIT |
-| `static_assertions` | 1.1.0 | MIT OR Apache-2.0 | MIT |
 | `static_vcruntime` | 3.0.0 | MIT OR Apache-2.0 OR Zlib | MIT |
 | `string_cache` | 0.9.0 | MIT OR Apache-2.0 | MIT |
 | `string_cache` | 0.11.0 | MIT OR Apache-2.0 | MIT |
@@ -541,7 +530,6 @@ dependencies require.
 | `version-compare` | 0.2.1 | MIT | MIT |
 | `vswhom` | 0.1.0 | MIT | MIT |
 | `vswhom-sys` | 0.1.3 | MIT | MIT |
-| `waker-fn` | 1.2.0 | Apache-2.0 OR MIT | Apache-2.0 |
 | `walkdir` | 2.5.0 | Unlicense/MIT | Unlicense |
 | `want` | 0.3.2 | MIT | MIT |
 | `wasi` | 0.11.1+wasi-snapshot-preview1 | Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT | Apache-2.0, LLVM-exception |
@@ -572,43 +560,33 @@ dependencies require.
 | `windows` | 0.62.2 | MIT OR Apache-2.0 | MIT |
 | `windows_aarch64_gnullvm` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_aarch64_gnullvm` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_aarch64_gnullvm` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows_aarch64_msvc` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_aarch64_msvc` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_aarch64_msvc` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows_i686_gnu` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_i686_gnu` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_i686_gnu` | 0.52.6 | MIT OR Apache-2.0 | MIT |
-| `windows_i686_gnullvm` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows_i686_msvc` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_i686_msvc` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_i686_msvc` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows_x86_64_gnu` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_x86_64_gnu` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_x86_64_gnu` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows_x86_64_gnullvm` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_x86_64_gnullvm` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_x86_64_gnullvm` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows_x86_64_msvc` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows_x86_64_msvc` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows_x86_64_msvc` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows-collections` | 0.3.2 | MIT OR Apache-2.0 | MIT |
 | `windows-core` | 0.62.2 | MIT OR Apache-2.0 | MIT |
 | `windows-future` | 0.3.2 | MIT OR Apache-2.0 | MIT |
 | `windows-implement` | 0.60.2 | MIT OR Apache-2.0 | MIT |
 | `windows-interface` | 0.59.3 | MIT OR Apache-2.0 | MIT |
 | `windows-link` | 0.2.1 | MIT OR Apache-2.0 | MIT |
+| `windows-native-keyring-store` | 1.1.0 | MIT OR Apache-2.0 | MIT |
 | `windows-numerics` | 0.3.1 | MIT OR Apache-2.0 | MIT |
 | `windows-result` | 0.4.1 | MIT OR Apache-2.0 | MIT |
 | `windows-strings` | 0.5.1 | MIT OR Apache-2.0 | MIT |
 | `windows-sys` | 0.45.0 | MIT OR Apache-2.0 | MIT |
 | `windows-sys` | 0.48.0 | MIT OR Apache-2.0 | MIT |
-| `windows-sys` | 0.52.0 | MIT OR Apache-2.0 | MIT |
-| `windows-sys` | 0.59.0 | MIT OR Apache-2.0 | MIT |
 | `windows-sys` | 0.61.2 | MIT OR Apache-2.0 | MIT |
 | `windows-targets` | 0.42.2 | MIT OR Apache-2.0 | MIT |
 | `windows-targets` | 0.48.5 | MIT OR Apache-2.0 | MIT |
-| `windows-targets` | 0.52.6 | MIT OR Apache-2.0 | MIT |
 | `windows-threading` | 0.2.1 | MIT OR Apache-2.0 | MIT |
 | `windows-version` | 0.1.7 | MIT OR Apache-2.0 | MIT |
 | `winnow` | 0.5.40 | MIT | MIT |
@@ -621,15 +599,12 @@ dependencies require.
 | `wry` | 0.57.2 | Apache-2.0 OR MIT | Apache-2.0 |
 | `x11` | 2.21.0 | MIT | MIT |
 | `x11-dl` | 2.21.0 | MIT | MIT |
-| `xdg-home` | 1.3.0 | MIT | MIT |
 | `yoke` | 0.8.4 | Unicode-3.0 | Unicode-3.0 |
 | `yoke-derive` | 0.8.4 | Unicode-3.0 | Unicode-3.0 |
-| `zbus` | 3.15.2 | MIT | MIT |
 | `zbus` | 5.19.0 | MIT | MIT |
-| `zbus_macros` | 3.15.2 | MIT | MIT |
 | `zbus_macros` | 5.19.0 | MIT | MIT |
-| `zbus_names` | 2.6.1 | MIT | MIT |
 | `zbus_names` | 4.3.5 | MIT | MIT |
+| `zbus-secret-service-keyring-store` | 1.0.1 | MIT OR Apache-2.0 | MIT |
 | `zcheapstr` | 1.2.0 | MIT | MIT |
 | `zerocopy` | 0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT | BSD-2-Clause |
 | `zerocopy-derive` | 0.8.63 | BSD-2-Clause OR Apache-2.0 OR MIT | BSD-2-Clause |
@@ -641,11 +616,8 @@ dependencies require.
 | `zerovec-derive` | 0.11.7 | Unicode-3.0 | Unicode-3.0 |
 | `zlib-rs` | 0.6.8 | Zlib | Zlib |
 | `zmij` | 1.0.23 | MIT | MIT |
-| `zvariant` | 3.15.2 | MIT | MIT |
 | `zvariant` | 5.15.1 | MIT | MIT |
-| `zvariant_derive` | 3.15.2 | MIT | MIT |
 | `zvariant_derive` | 5.15.1 | MIT | MIT |
-| `zvariant_utils` | 1.0.1 | MIT | MIT |
 | `zvariant_utils` | 4.2.0 | MIT | MIT |
 
 ## npm packages (application)
