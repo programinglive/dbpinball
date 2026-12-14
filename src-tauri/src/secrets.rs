@@ -16,6 +16,6 @@ pub fn get_password(id: &str) -> Result<String> {
 
 pub fn delete_password(id: &str) -> Result<()> {
     let entry = keyring::Entry::new(SERVICE_NAME, id)?;
-    entry.delete_password()?;
+    entry.delete_credential()?;
     Ok(())
 }

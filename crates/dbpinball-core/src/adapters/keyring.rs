@@ -42,7 +42,7 @@ impl CredentialProvider for KeyringCredentialProvider {
     fn delete(&self, connection_id: &str) -> Result<(), CoreError> {
         let entry = Self::entry(connection_id)?;
 
-        match entry.delete_password() {
+        match entry.delete_credential() {
             Ok(()) => Ok(()),
             // A missing entry is not a failure: the caller is deleting the
             // profile and the desired end state is "no credential stored".
